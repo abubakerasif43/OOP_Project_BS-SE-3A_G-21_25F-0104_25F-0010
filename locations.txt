@@ -1,0 +1,8 @@
+Place|W1Pos|Cook|Guard|Servant|P1|P2|PA|Child
+Bedroom_1|1|L|B|G|S|O|H|F
+Bedroom_2|2|A|E|U|A|L|O|I
+Study_Room|3|S|L|R|M|Y|L|E
+Garden|4|A|G|K|U|M|L|S
+Kitchen|5|G|I|H|R|P|A|T
+Dining_Room|6|N|A|A|A|U|N|A
+Living_Room|7|E|N|S|I|S|D|S

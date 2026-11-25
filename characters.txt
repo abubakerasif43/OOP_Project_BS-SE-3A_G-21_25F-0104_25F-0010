@@ -1,0 +1,9 @@
+Name|Role|Nationality|W2Pos|Cook|Guard|Servant|P1|P2|PA|Child|isCulprit
+Mr.Tariq|Victim|Pakistani|1|T|M|H|K|A|W|S|0
+Mr.Giovanni|Cook|Italian|2|I|A|I|A|T|I|P|0
+Mr.Luc|Guard|Belgian|3|R|L|M|W|H|N|A|0
+Mr.Kishan|Servant|Nepali|4|A|I|A|A|E|D|N|0
+Ms.Lucia|Child|Spanish|5|M|N|L|S|N|M|I|0
+Ms.Yuki|Partner 1|Japanese|6|I|O|A|A|I|I|A|0
+Mr.Nikos|Partner 2|Greek|7|S|I|Y|K|A|L|R|0
+Ms.Anneke|PA|Dutch|8|U|S|A|I|N|L|D|0

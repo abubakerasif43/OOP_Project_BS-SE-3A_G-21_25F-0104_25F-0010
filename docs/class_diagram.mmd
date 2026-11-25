@@ -1,0 +1,240 @@
+classDiagram
+direction TB
+
+class Character {
+  <<abstract>>
+  #string characterName
+  #string characterRole
+  #string nationality
+  #bool isCulprit
+  #bool interviewed
+  +Character(name, role, nation)
+  +~Character() virtual
+  +getName() string
+  +getRole() string
+  +getNationality() string
+  +isCulpritPerson() bool
+  +setCulprit(bool) void
+  +isInterviewed() bool
+  +setInterviewed(bool) void
+  +display() void*
+  +getClue() Clue
+  +getRequiredCredibility() int
+  +canBeAccused() bool
+}
+class Victim {
+  -char letterClueChar
+  -int boardPosChar
+  -WordRow clueRowChar
+  +display() void
+  +getClue() Clue
+  +getRequiredCredibility() int
+}
+class Detective {
+  -int credibility
+  -int turns
+  -bool word1Solved
+  -bool word2Solved
+  +display() void
+  +loseCredibility(int) void
+  +useTurn() void
+  +storeClue(Clue) void
+  +removeFromRack(WordRow, char) void
+  +markWordSolved(WordRow) void
+  +canInterview(Character) bool
+  +resetForNewGame(name, cred) void
+}
+class Suspect {
+  <<abstract>>
+  #char letterClueChar
+  #int boardPosChar
+  #WordRow clueRowChar
+  +getClue() Clue
+  +canBeAccused() bool
+}
+class BusinessRelations {
+  +getRequiredCredibility() int
+}
+class HouseHelp {
+  +getRequiredCredibility() int
+}
+class CloseRelations {
+  +getRequiredCredibility() int
+}
+class Partner {
+  +display() void
+}
+class PA {
+  +display() void
+  +getRequiredCredibility() int
+}
+class Cook {
+  +display() void
+}
+class Guard {
+  +display() void
+}
+class Servant {
+  +display() void
+}
+class OwnersChild {
+  -int age
+  +display() void
+}
+
+Character <|-- Victim
+Character <|-- Detective
+Character <|-- Suspect
+Suspect <|-- BusinessRelations : virtual
+Suspect <|-- CloseRelations : virtual
+Suspect <|-- HouseHelp
+BusinessRelations <|-- Partner
+BusinessRelations <|-- PA
+CloseRelations <|-- PA
+CloseRelations <|-- OwnersChild
+HouseHelp <|-- Cook
+HouseHelp <|-- Guard
+HouseHelp <|-- Servant
+
+class Tile {
+  <<struct>>
+  +char tileLetter
+  +bool filled
+}
+class Clue {
+  <<struct>>
+  +char clueLetter
+  +int cluePosition
+  +WordRow clueRow
+}
+class Location {
+  <<struct>>
+  +string locName
+  +char letterClueLoc
+  +int boardPosLoc
+  +WordRow locRow
+  +bool locSearchFlag
+}
+class DynamicArray~T~ {
+  <<template>>
+  -T* items
+  -int length
+  +DynamicArray(int)
+  +DynamicArray(DynamicArray)
+  +operator=(DynamicArray)
+  +~DynamicArray()
+  +size() int
+  +operator[](int) T
+}
+class TileRack {
+  -DynamicArray~Tile~ slots
+  -int tileCount
+  +addTile(char) void
+  +removeTile(char) void
+  +clearRack() void
+  +getCount() int
+  +isFull() bool
+  +isEmpty() bool
+  +display() void
+  +operator+(TileRack) TileRack
+}
+class Cottage {
+  -DynamicArray~Location~ locations
+  +loadLocations(file, profile) void
+  +getLocationCount() int
+  +isSearched(int) bool
+  +searchLocation(int) Clue
+  +peekClue(int) Clue
+  +displayLocationMenu() void
+}
+class Scrabble {
+  -DynamicArray~Tile~ row1
+  -DynamicArray~Tile~ row2
+  -string targetWord1
+  -string targetWord2
+  -string pendingGuess
+  +setTargetWords(w1, w2) void
+  +placeClue(Clue) void
+  +isRowComplete(WordRow) bool
+  +checkWord(WordRow, string) bool
+  +revealRow(WordRow) string
+  +displayRow(WordRow) void
+}
+class LeaderScoreBoard {
+  -string fileName
+  +addScore(name, won, cred, turnsLeft, role) void
+  +displayAll() void
+  +todayDate() string
+}
+class GameEngine {
+  <<singleton>>
+  -GameEngine* instance$
+  -GameState state
+  -Character** people
+  -int maxTurns
+  -int startingCredibility
+  -string culpritRole
+  -string word1
+  -string word2
+  -GameEngine()
+  +getInstance() GameEngine$
+  +destroyInstance() void$
+  +setScoreBoard(LeaderScoreBoard) void
+  +runOneStep() bool
+  +handleException(GameException) void
+  -startNewGame() void
+  -visitLocation() void
+  -interviewPerson() void
+  -formWord() void
+  -accuseSuspect() void
+  -finishGame() void
+}
+class GameException {
+  #string message
+  #PenaltyKind penalty
+  +getMessage() string
+  +getTitle() string
+}
+class InvalidInputException
+class InvalidWordException
+class InvalidPositionException
+class SlotFilledException
+class RackFullException
+class RackEmptyException
+class RowIncompleteException
+class CredibilityTooLowException
+class RepeatedActionException
+class WrongAccusationException
+class FileException
+class InputEndedException
+
+GameException <|-- InvalidInputException
+GameException <|-- InvalidWordException
+GameException <|-- InvalidPositionException
+GameException <|-- SlotFilledException
+GameException <|-- RackFullException
+GameException <|-- RackEmptyException
+GameException <|-- RowIncompleteException
+GameException <|-- CredibilityTooLowException
+GameException <|-- RepeatedActionException
+GameException <|-- WrongAccusationException
+GameException <|-- FileException
+GameException <|-- InputEndedException
+
+GameEngine *-- Detective : composition
+GameEngine *-- Cottage : composition
+GameEngine *-- Scrabble : composition
+GameEngine *-- TileRack : composition
+Detective *-- TileRack : rackWord1 / rackWord2
+GameEngine o-- Character : owns 8 people
+Cottage o-- Location : aggregation
+TileRack o-- Tile : aggregation
+Scrabble o-- Tile : aggregation
+GameEngine --> LeaderScoreBoard : association
+GameEngine ..> Character : friend
+GameEngine ..> GameException : dependency
+Cottage ..> DynamicArray : uses
+Scrabble ..> DynamicArray : uses
+TileRack ..> DynamicArray : uses
+Scrabble ..> Clue : uses
+Detective ..> Clue : uses

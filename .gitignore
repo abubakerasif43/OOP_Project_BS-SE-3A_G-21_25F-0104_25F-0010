@@ -1,0 +1,13 @@
+# Visual Studio build output and local settings - do not upload these
+.vs/
+Debug/
+Release/
+x64/
+x86/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.ipch
+*.user
+*.vcxproj.user
