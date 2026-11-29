@@ -1,16 +1,18 @@
+
 // ============================================================================
 //  main.cpp  -  THE LOCKER HEIST
-//  Driver file: it only starts the GameEngine and catches every exception.
+//  Driver file: it starts the GameEngine and handles exceptions.
 // ============================================================================
 #include "heist.h"
+#include <exception>
 
 int main()
 {
-    // The score board object belongs to main(); the engine only USES it
-    // (this is the "association" between GameEngine and LeaderScoreBoard).
+    // The score board object belongs to main().
+    // The engine uses it through association.
     LeaderScoreBoard scoreBoard("leader/scoreBoard.txt");
 
-    // Singleton: ask for the one and only engine
+    // Singleton: get the one and only engine.
     GameEngine* engine = GameEngine::getInstance();
     engine->setScoreBoard(&scoreBoard);
 
@@ -23,25 +25,34 @@ int main()
     cout << "find the culprit before your credibility runs out.\n";
 
     bool keepRunning = true;
+
     while (keepRunning)
     {
         try
         {
-            // one screen of the game; returns false when the player exits
+            // One screen of the game.
             keepRunning = engine->runOneStep();
         }
         catch (const GameException& error)
         {
-            // every custom exception of the game ends up here
+            // Handle custom game exceptions.
             engine->handleException(error);
+        }
+        catch (const exception& error)
+        {
+            // Display standard C++ exception details.
+            cout << "\n[Standard Error] " << error.what() << "\n";
+            keepRunning = false;
         }
         catch (...)
         {
+            // Handle any other unexpected error.
             cout << "\n[Unexpected error] The game must close.\n";
             keepRunning = false;
         }
     }
 
-    GameEngine::destroyInstance();     // free the engine and the eight people
+    GameEngine::destroyInstance();
+
     return 0;
 }
