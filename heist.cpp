@@ -875,6 +875,7 @@ static string padRight(const string& text, int width)
     return result;
 }
 
+
 void LeaderScoreBoard::displayAll() const
 {
     ifstream file(fileName.c_str());
@@ -882,33 +883,55 @@ void LeaderScoreBoard::displayAll() const
         throw FileException("Score board file not found: " + fileName);
 
     cout << "\n================ LEADER / SCORE BOARD ================\n";
+
     string line;
     bool headerSeen = false;
     int rows = 0;
+
     while (getline(file, line))
     {
         line = trimText(line);
+
         if (line.empty())
             continue;
+
         string fields[6];
         int count = splitLine(line, '|', fields, 6);
+
         if (count != 6)
             throw FileException(fileName + " is corrupted: a line does not have 6 columns.");
 
-        cout << padRight(fields[0], 14) << padRight(fields[1], 8) << padRight(fields[2], 12)
-             << padRight(fields[3], 11) << padRight(fields[4], 12) << fields[5] << "\n";
         if (!headerSeen)
         {
+            if (fields[0] != "Detective" ||
+                fields[1] != "Result" ||
+                fields[2] != "Credibility" ||
+                fields[3] != "Turns_Left" ||
+                fields[4] != "Culprit" ||
+                fields[5] != "Date")
+            {
+                throw FileException(fileName + " is corrupted: invalid scoreboard header.");
+            }
+
+            cout << padRight(fields[0], 14) << padRight(fields[1], 8)
+                << padRight(fields[2], 12) << padRight(fields[3], 11)
+                << padRight(fields[4], 12) << fields[5] << "\n";
+
             cout << "------------------------------------------------------\n";
             headerSeen = true;
+            continue;
         }
-        else
-        {
-            rows++;
-        }
+        
+        cout << padRight(fields[0], 14) << padRight(fields[1], 8)
+            << padRight(fields[2], 12) << padRight(fields[3], 11)
+            << padRight(fields[4], 12) << fields[5] << "\n";
+
+        rows++;
     }
+
     if (rows == 0)
         cout << "(no games played yet)\n";
+
     cout << "======================================================\n";
 }
 
