@@ -98,32 +98,38 @@ int splitLine(const string& line, char delimiter, string parts[], int maxParts)
     return fieldCount;
 }
 
-// Reads a data file: skips blank lines, skips the first line (the header).
+// Reads a data file: skips blank lines and the first non-empty header line.
+// Counts every data line, including extra lines beyond the array capacity.
 int readDataLines(const string& fileName, string lines[], int maxLines)
 {
     ifstream file(fileName.c_str());
+
     if (!file)
         throw FileException("File not found: " + fileName);
 
     string line;
     bool headerSkipped = false;
     int count = 0;
+
     while (getline(file, line))
     {
         line = trimText(line);
+
         if (line.empty())
             continue;
+
         if (!headerSkipped)
         {
             headerSkipped = true;
             continue;
         }
+
         if (count < maxLines)
-        {
             lines[count] = line;
-            count++;
-        }
+
+        count++;
     }
+
     file.close();
     return count;
 }
