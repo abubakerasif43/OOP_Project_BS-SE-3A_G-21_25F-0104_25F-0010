@@ -230,10 +230,12 @@ public:
     // Allocate "size" default-constructed slots
     explicit DynamicArray(int size = 0) : items(nullptr), length(size)
     {
+        if (size < 0)
+            throw InvalidPositionException("Array size cannot be negative.");
+
         if (length > 0)
             items = new T[length];
     }
-
     // Deep copy: allocate a NEW block and copy every element
     DynamicArray(const DynamicArray& other) : items(nullptr), length(other.length)
     {
